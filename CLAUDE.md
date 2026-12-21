@@ -256,6 +256,8 @@ config through `app.json` / `app.config.js` / config plugins, never by committin
 ```bash
 npm run typecheck            # tsc --noEmit  (must be clean before every commit)
 npm run eval                 # model evals + regression gates (see §5.3)
+npm test                     # Vitest unit tests for utils/ml (classifier, recommender, anomaly, NB, tokenize)
+npm run test:coverage        # same + coverage gate (branches/lines/stmts ≥95%, funcs 100%; TZ pinned to America/New_York)
 npx expo start --web         # local web dev
 EXPO_BASE_URL=/splitnote npm run build:web   # production web build -> dist/ (+ PWA tags, 404.html)
 npx expo install --check     # verify SDK-54-compatible dependency versions
@@ -265,7 +267,7 @@ cd server && .venv/bin/python evals/eval_llm.py    # LLM eval cost estimate; add
 ```
 
 CI:
-- `deploy-web.yml` (Linux, on push to `main`): `npm ci` → typecheck → eval → build:web → deploy to Pages.
+- `deploy-web.yml` (Linux, on push to `main`): `npm ci` → typecheck → eval → test:coverage → build:web → deploy to Pages.
   Enable once: repo Settings → Pages → Source = **GitHub Actions**.
 - `ios-sideload.yml` (macOS, manual "Run workflow" or push a `v*` tag): typecheck → prebuild → pod install →
   strip push entitlement → unsigned `xcodebuild archive` → zip `.ipa` → GitHub Release with `SplitNote.ipa` + `source.json`.

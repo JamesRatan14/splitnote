@@ -31,6 +31,8 @@ jobs:
         run: npm run typecheck
       - name: Run model evals
         run: npm run eval
+      - name: Unit tests + coverage gate
+        run: npm run test:coverage
       - name: Export web build
         run: npm run build:web
       - uses: actions/configure-pages@v6

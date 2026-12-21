@@ -60,7 +60,8 @@ export function detectAnomalies(
   const toks = tokenize(candidate.title);
   const cDate = new Date(candidate.date + 'T00:00:00').getTime();
   for (const h of history) {
-    const dd = Math.abs(new Date(h.date + 'T00:00:00').getTime() - cDate) / 86_400_000;
+    // Round: local midnights are 23 h / 25 h apart across a DST change, so raw gaps can be 2.04 "days".
+    const dd = Math.round(Math.abs(new Date(h.date + 'T00:00:00').getTime() - cDate) / 86_400_000);
     if (dd <= 2 && Math.abs(h.amount - candidate.amount) < 0.005 && jaccard(toks, tokenize(h.title)) >= 0.5) {
       flags.push({ kind: 'duplicate', score: 1, message: `Looks like a duplicate of "${h.title}" on ${formatDate(h.date)}` });
       break;
